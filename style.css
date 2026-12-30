@@ -196,3 +196,7 @@ fieldset{border:0}legend{font-weight:620;margin-bottom:12px}
 .ln{padding:.08em 0 .2em}.ln-mask{margin:-.08em 0 -.2em}
 @media (min-aspect-ratio:16/10){.hero-poster img{transform:translateY(-3.5%)}}
 @media (min-aspect-ratio:19/10){.hero-poster img{width:190svh;max-width:none;left:50%;transform:translate(-50%,-3.5%)}}
+/* janelas quase quadradas: a foto se dissolve no fundo enquanto o efeito carrega */
+@media (min-aspect-ratio:5/8) and (max-aspect-ratio:16/10){.hero-poster img{-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}}
+/* celular: "Help!" inteiro na parede e a frase em três linhas grandes */
+@media (max-aspect-ratio:5/8) and (max-width:900px){.hero h1{font-size:min(12.6vw,10svh);max-width:6.4em}}

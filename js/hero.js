@@ -47,7 +47,7 @@ window.Hero = (() => {
     const cache = {};
     let kind = null, live = false, visible = true;
     const load = k => cache[k] ||= Promise.all(names.map(async n => {
-      const img = new Image(); img.src = `assets/img/hero-${k}-${n}.webp`; await img.decode();
+      const img = new Image(); img.src = `assets/img/hero-${k}-${n}.webp?v=3`; await img.decode();
       const tx = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tx);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
       for (const [p, val] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, p, val);
@@ -62,7 +62,8 @@ window.Hero = (() => {
       ['L0', 'L1', 'L2', 'L3', 'G', 'D'].forEach((n, i) => gl.uniform1i(U(n), i));
     }
     function size() {
-      const d = Math.min(devicePixelRatio || 1, 1.75);
+      const d = Math.min(devicePixelRatio || 1, innerWidth < 901 ? 1.5 : 1.75);
+      if (canvas.width === Math.floor(stage.clientWidth * d) && canvas.height === Math.floor(stage.clientHeight * d)) return;
       canvas.width = stage.clientWidth * d; canvas.height = stage.clientHeight * d;
       gl.viewport(0, 0, canvas.width, canvas.height);
     }
@@ -89,7 +90,7 @@ window.Hero = (() => {
       gl.uniform2f(u.c, i.c[0], i.c[1]); gl.uniform2f(u.m, s.px * 2, s.py * 2);
       gl.uniform4f(u.w, ...w); gl.uniform1f(u.z, zoom); gl.uniform1f(u.e, ease);
       gl.uniform1f(u.key, s.key * (1 - Math.min(1, p * 1.6))); gl.uniform1f(u.glow, s.glow);
-      gl.uniform1f(u.fill, Math.min(1, Math.max(0, (p - 0.72) / 0.26))); gl.uniform1f(u.t, time % 10);
+      gl.uniform1f(u.fill, Math.min(1, Math.max(0, (p - (kind === 'm' ? 0.58 : 0.72)) / 0.26))); gl.uniform1f(u.t, time % 10);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
     // a bateria está em 1%: de vez em quando a tela falha

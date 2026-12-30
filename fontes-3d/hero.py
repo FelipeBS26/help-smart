@@ -23,11 +23,11 @@ if kind=='d':
     o=word('Help',0,0,SZ); w=o.dimensions.x; gap=.25; bw=bang(w+gap+.03,0,cap); tot=w+gap+bw; cx=tot/2+.02
     camz=cap/2-.62; c=cam((cx,-12,camz),(cx,0,camz),36*12/(tot/.885))
 else:
-    o1=word('He',0,cap*1.17,SZ); w1=o1.dimensions.x; o2=word('lp',0.0,0,SZ); w2=o2.dimensions.x; bw=bang(w2+.27,0,cap); tot=max(w1,w2+.27+bw); cx=tot/2+.02
-    camz=cap*.845; c=cam((cx,-14,camz),(cx,0,camz),36*14/(tot/.86)*dim[0]/dim[1])
+    o=word('Help',0,0,SZ); w=o.dimensions.x; gap=.25; bw=bang(w+gap,0,cap); tot=w+gap+bw; cx=tot/2+.02
+    vis=tot/.885*dim[1]/dim[0]; camz=cap*.38-vis*(.5-.345); c=cam((cx,-12,camz),(cx,0,camz),36*12/vis)
 print('CAP',cap,'TOT',tot)
 b=bpy.context.scene.world.node_tree.nodes['bg']
-mid=(cx,0,cap*.6 if kind=='d' else cap*1.1)
+mid=(cx,0,cap*.6)
 K={'l0':(-5.4,-2.6,2.2),'l1':(-2.2,-3.4,4.2),'l2':(2.2,-3.4,4.2),'l3':(5.4,-2.6,1.6)}
 lights={k:area(k,(mid[0]+v[0],v[1],mid[2]+v[2]),(mid[0]+v[0]*.12,0,mid[2]-.1),.9,520) for k,v in K.items()}
 gl=area('gl',(PX[0]-.15,-1.5,PX[1]),(PX[0]-.7,0,PX[1]-.2),.7,24,'#FF8420',1.4); gl.visible_camera=False; gl.visible_glossy=False

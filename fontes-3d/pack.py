@@ -10,9 +10,9 @@ for k,size in(('d',(2400,1500)),('m',(1200,2130))):
     if not os.path.exists(f'h_{k}_glow.exr'): continue
     P={n:rd(f'h_{k}_{n}.exr') for n in('l0','l1','l2','l3','glow')}; P={n:cv2.resize(a,size,interpolation=cv2.INTER_CUBIC) for n,a in P.items()}
     pad=lambda a:cv2.resize(cv2.copyMakeBorder(a,60,46,32,32,cv2.BORDER_REPLICATE),size,interpolation=cv2.INTER_CUBIC)
-    if k=='m': P={n:pad(a) for n,a in P.items()}
+    if False: P={n:pad(a) for n,a in P.items()}
     for n,a in P.items(): sv(enc(a),O+f'img/hero-{k}-{n}.webp',size,82)
-    d=cv2.imread(f'h_{k}_depth.png',0); d=cv2.resize(d,size); d=pad(d) if k=='m' else d; d=cv2.resize(d,(size[0]//2,size[1]//2)); d=cv2.dilate(d,np.ones((9,9))); d=cv2.GaussianBlur(d,(0,0),3); Image.fromarray(d).save(O+f'img/hero-{k}-depth.webp',quality=88)
+    d=cv2.imread(f'h_{k}_depth.png',0); d=cv2.resize(d,size); d=pad(d) if False else d; d=cv2.resize(d,(size[0]//2,size[1]//2)); d=cv2.dilate(d,np.ones((9,9))); d=cv2.GaussianBlur(d,(0,0),3); Image.fromarray(d).save(O+f'img/hero-{k}-depth.webp',quality=88)
     # poster = quadro 0 do shader: x=.35 → pos 1.05
     w=[0,.95,.05,0]; a=sum(P[f'l{i}']*w[i] for i in range(4))*.3+P['glow']; sv(enc(a),O+f'img/hero-{k}-poster.webp',size,84)
     g=P['glow']; m=(g[...,0]>.6)&(g[...,1]<.45)&(g[...,1]>.1)&(g[...,2]<.12); m=cv2.morphologyEx(m.astype(np.uint8),cv2.MORPH_OPEN,np.ones((5,5)))
